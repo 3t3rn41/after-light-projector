@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回光放映室 · 双盘穿片校检</title>
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header class="mast">
+  <div class="sig" aria-hidden="true"><span>R</span></div>
+  <div class="brand">回光放映室 <small>HALO CINEMA</small></div>
+  <span class="crumb">馆藏工艺课　/　机房 03</span>
+  <div class="grow"></div>
+  <button class="plain" id="help">操作指引</button><button id="reset">恢复初始</button>
+</header>
+<main>
+ <div class="heading">
+   <div><div class="cap"><i></i> WORKBENCH　03　 /　16 MM</div><h1>双盘穿片校检</h1></div>
+   <p>让胶片对准片门，再放映一卷纸上星河。<small>虚构展品 · 单位 mm · 20 秒行程</small></p>
+ </div>
+ <div class="work">
+   <article class="box viewer">
+    <div class="stage">
+     <div id="host"><canvas aria-label="三维放映机。拖动旋转，滚轮缩放，点轮子查看详情。方向键转动，加减键缩放。" tabindex="0"></canvas></div>
+     <div class="camera" id="cam" role="group" aria-label="相机视角">
+       <button data-cam="hero" class="on">全景</button><button data-cam="front">正视</button><button data-cam="gate">片门</button><button data-cam="side">侧视</button><button data-cam="layers">分解</button>
+     </div>
+     <div class="axis"><b></b>HALO 16 <small>NO. 031</small></div>
+     <div class="zoom">
+       <button id="in" aria-label="放大">＋</button><output id="zoom">100%</output><button id="out" aria-label="缩小">−</button>
+     </div>
+     <div class="tip" id="tag">拖转视角　·　点选卷盘与导轮</div>
+     <button class="snap" id="photo">机位 PNG</button>
+     <div hidden id="blocked">当前浏览器未能创建三维视图。请启用 WebGL 或换用支持 WebGL 的桌面浏览器。</div>
+    </div>
+    <div class="transport">
+     <div class="runrow">
+       <button class="main" id="run">▶　放映</button>
+       <button class="step" id="prev" aria-label="后退一步">◀</button><button class="step" id="next" aria-label="前进一步">▶</button>
+       <div class="scrub"><input type="range" id="scrub" min="0" max="480" value="0" aria-label="累计走片步数"><div><span>00:00</span><span>00:10</span><span>00:20</span></div></div>
+       <div class="time"><strong id="tick">000</strong><span> / 480 步</span><small id="clock">00:00:00</small></div>
+     </div>
+     <div class="runmeta"><span id="explain" aria-live="polite"></span><button id="rewind" class="plain">回卷</button></div>
+    </div>
+   </article>
+   <aside class="box console">
+     <div class="section"><h2>机房校准</h2><span class="pill" id="state"></span></div>
+     <div class="tabs" role="group" aria-label="参数分组">
+       <button data-tab="thread" class="on">穿片</button><button data-tab="light">外观</button><button data-tab="cut">拆装</button>
+     </div>
+     <div id="thread" class="pane">
+       <div class="field"><div class="name"><label for="eye"><i>G</i> 片门导轮</label><output id="eyeV"></output></div>
+         <input type="range" min="-18" max="18" step="9" id="eye" value="0">
+         <div class="ruler"><span>−18</span><span>−9</span><span>0</span><span>+9</span><span>+18</span></div>
+       </div>
+       <div class="field">
+        <div class="name"><span><i>E</i> 张紧轮</span><output id="armV"></output></div>
+        <div class="triple"><button data-arm="-14">下移</button><button data-arm="0" class="on">居中</button><button data-arm="14">上移</button></div>
+       </div>
+       <div class="fault"><button id="fault">载入偏移故障</button><button id="align" class="ink">对位复原</button></div>
+     </div>
+     <div id="light" class="pane" hidden>
+       <div class="field"><h3>机壳珐琅</h3><div id="paints" class="triple"></div></div>
+       <div class="field"><h3>照明预设</h3><div id="lamps" class="triple"></div></div>
+       <div class="field"><div class="name"><label for="power">主光强度</label><output id="powerV"></output></div>
+       <input type="range" min="40" max="160" step="5" value="100" id="power"></div>
+     </div>
+     <div id="cut" class="pane" hidden>
+       <div class="field"><div class="name"><label for="separate">分解距离</label><output id="sepV"></output></div>
+       <input type="range" min="0" max="100" step="5" value="0" id="separate">
+       <div class="ruler"><span>合拢</span><span>分层</span></div></div>
+       <p>分开机壳、片路、前压盖与镜筒，逐层查看片带。按装配位置计算读数。</p>
+       <div class="fault"><button id="layers">全分解</button><button id="join" class="ink">合拢</button></div>
+     </div>
+     <div class="readings">
+       <div class="section"><h3>双项放映条件</h3><small>mm</small></div>
+       <div class="stat"><div><span>过门偏差</span><small>绝对值 ≤ 1</small></div><output id="err"></output></div>
+       <div class="stat"><div><span>下段片长</span><small>272 至 273</small></div><output id="loop"></output></div>
+     </div>
+     <div class="sample">
+      <canvas id="preview" width="320" height="180" aria-label="走片位置对应的程序画格"></canvas>
+      <div><div class="cap">FILM 01</div><h3>纸上星河</h3><small>原创画格 · 24 步 / 秒</small></div>
+     </div>
+   </aside>
+ </div>
+ <section class="box route">
+   <div class="section"><h2>走片记录</h2><button id="csv">下载记录 CSV</button></div>
+   <div class="metrics">
+     <div>放出长度 <b id="released"></b></div><div>两盘间片长 <b id="path"></b></div><div>收进长度 <b id="take"></b></div><div>供 / 收半径 <b id="radius"></b></div>
+   </div>
+   <div class="belt" id="belt" role="group" aria-label="选择导轮与卷盘"></div>
+   <div class="section details"><div><b id="part"></b><p id="desc"></p></div><button id="clear">取消选中</button></div>
+   <details><summary>核对每段直线与包角</summary><div class="two"><div><p>按走片方向展开。直线取相邻两轮的公切线，包角正值为逆时针，负值为顺时针。所有长度均为毫米。</p><p id="balance"></p></div>
+    <table><thead><tr><th>段</th><th>类型</th><th>包角 °</th><th>长度</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+ </section>
+</main>
+<footer>回光放映室　/　虚构机房教学模型 <span>HALO 16　·　STUDY 03</span></footer>
+<dialog id="guide">
+ <div class="section"><h2>放映员的第一次巡检</h2><button id="close">关闭</button></div>
+ <ol>
+  <li>在穿片页载入故障。G 轮右移，E 轮下移，两个读数变橙。放映键会告诉你先检查哪里。</li>
+  <li>正视片门，把 G 拨回 0。此时过门偏差为零，下段片长仍偏长。再把 E 设为居中。两项通过即可放映。</li>
+  <li>拖动时间条，观察收片盘的半径和程序画格。记录的是每步后的状态，0 为开机，480 为到尾。一卷按每秒 24 步走 20 秒。</li>
+  <li>点机器上的轮子或下方字母。拖动画面转动，按住 Shift 拖动画面平移，滚轮或加减键缩放。画面获焦后方向键可转动。手指拖动加屏幕按钮可完成同样的观察。</li>
+  <li>外观页可更换材质和光线。分解视图会暂停并锁住走片，合拢后继续。记录 CSV 导出当前机位和各片段，PNG 保存透明背景的当前三维对象。</li>
+ </ol><p>机房模型、片路与指标均为本展品自定。调节导轮相当于在当前步重新穿片，两个卷盘从同一组初始半径重算。</p>
+</dialog>
+<script src="../input/bench.js"></script><script src="vendor/three.min.js"></script>
+<script src="path.js"></script><script src="studio.js"></script><script src="panel.js"></script>
+</body></html>
