@@ -30,7 +30,7 @@
        <button id="in" aria-label="放大">＋</button><output id="zoom">100%</output><button id="out" aria-label="缩小">−</button>
      </div>
      <div class="tip" id="tag">拖转视角　·　点选卷盘与导轮</div>
-     <button class="snap" id="photo">机位 PNG</button>
+     <button class="snap" id="photo">高清 PNG</button>
      <div hidden id="blocked">当前浏览器未能创建三维视图。请启用 WebGL 或换用支持 WebGL 的桌面浏览器。</div>
     </div>
     <div class="transport">
@@ -64,8 +64,11 @@
        <div class="field"><h3>照明预设</h3><div id="lamps" class="triple"></div></div>
        <div class="field"><div class="name"><label for="power">主光强度</label><output id="powerV"></output></div>
        <input type="range" min="40" max="160" step="5" value="100" id="power"></div>
+       <div class="field"><div class="name"><label for="azimuth">环绕布光</label><output id="angleV"></output></div>
+       <input type="range" min="-90" max="90" step="5" value="0" id="azimuth"></div>
      </div>
      <div id="cut" class="pane" hidden>
+       <div class="field"><h3>检视机位</h3><div class="triple"><button data-cam="hub">卷盘</button><button data-cam="glass">镜组</button><button data-cam="back">后盖</button></div></div>
        <div class="field"><div class="name"><label for="separate">分解距离</label><output id="sepV"></output></div>
        <input type="range" min="0" max="100" step="5" value="0" id="separate">
        <div class="ruler"><span>合拢</span><span>分层</span></div></div>
@@ -78,7 +81,7 @@
        <div class="stat"><div><span>下段片长</span><small>272 至 273</small></div><output id="loop"></output></div>
      </div>
      <div class="sample">
-      <canvas id="preview" width="320" height="180" aria-label="走片位置对应的程序画格"></canvas>
+      <button id="expand" aria-haspopup="dialog" aria-label="进入原画放映"><canvas id="preview" width="960" height="540" aria-label="走片位置对应的程序画格"></canvas><span id="expandNote">放大原画 ↗</span></button>
       <div><div class="cap">FILM 01</div><h3>纸上星河</h3><small>原创画格 · 24 步 / 秒</small></div>
      </div>
    </aside>
@@ -95,6 +98,12 @@
  </section>
 </main>
 <footer>回光放映室　/　虚构机房教学模型 <span>HALO 16　·　STUDY 03</span></footer>
+<dialog id="theater" aria-labelledby="movieTitle">
+ <div class="section"><h2 id="movieTitle">纸上星河</h2><div class="cap">FILM 01　/　24 FPS</div><button id="exitFilm">返回机台</button></div>
+ <canvas id="bigFilm" width="960" height="540" aria-label="纸上星河原画"></canvas>
+ <input id="filmRail" type="range" min="0" max="480" step="1" value="0" aria-label="原画步号">
+ <div class="transport"><button id="filmPrev" aria-label="上一格">‹</button><button class="ink" id="filmRun" autofocus>放映</button><button id="filmNext" aria-label="下一格">›</button><output id="filmTick"></output></div>
+</dialog>
 <dialog id="guide">
  <div class="section"><h2>放映员的第一次巡检</h2><button id="close">关闭</button></div>
  <ol>
@@ -102,9 +111,10 @@
   <li>正视片门，把 G 拨回 0。此时过门偏差为零，下段片长仍偏长。再把 E 设为居中。两项通过即可放映。</li>
   <li>拖动时间条，观察收片盘的半径和程序画格。记录的是每步后的状态，0 为开机，480 为到尾。一卷按每秒 24 步走 20 秒。</li>
   <li>点机器上的轮子或下方字母。拖动画面转动，按住 Shift 拖动画面平移，滚轮或加减键缩放。画面获焦后方向键可转动。手指拖动加屏幕按钮可完成同样的观察。</li>
-  <li>外观页可更换材质和光线。分解视图会暂停并锁住走片，合拢后继续。记录 CSV 导出当前机位和各片段，PNG 保存透明背景的当前三维对象。</li>
+  <li>外观页可更换材质和光线。拆装页有卷盘、镜组和后盖的检视机位。分解视图会暂停并锁住走片，合拢后继续。记录 CSV 导出当前机位和各片段，PNG 保存透明背景的当前三维对象。</li>
+  <li>对位后点击纸上星河缩略图可单独看原画。拖动进度或逐格检查，返回机台时卷盘会停在选中的步号。</li>
  </ol><p>机房模型、片路与指标均为本展品自定。调节导轮相当于在当前步重新穿片，两个卷盘从同一组初始半径重算。</p>
 </dialog>
 <script src="../input/bench.js"></script><script src="vendor/three.min.js"></script>
-<script src="path.js"></script><script src="studio.js"></script><script src="panel.js"></script>
+<script src="path.js"></script><script src="workshop.js"></script><script src="studio.js"></script><script src="river.js"></script><script src="panel.js"></script>
 </body></html>
